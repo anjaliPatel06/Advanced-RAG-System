@@ -1,6 +1,13 @@
 import html
+import importlib
 import streamlit as st
-from app import ACTIVE_MODEL, rag_pipeline
+import utils
+import app
+
+if not hasattr(app, "ACTIVE_MODEL"):
+    importlib.reload(utils)
+    importlib.reload(app)
+
 from memory import record_feedback, get_feedback_summary
 
 st.set_page_config(
@@ -518,7 +525,7 @@ with col_panel:
       <div class="panel-section">
         <span class="panel-label">Model</span>
         <div class="model-card">
-            <div class="model-row"><span class="model-key">LLM</span><span class="model-val">{html.escape(ACTIVE_MODEL.split("/")[-1])}</span></div>
+            <div class="model-row"><span class="model-key">LLM</span><span class="model-val">{html.escape(getattr(app, "ACTIVE_MODEL", "openai/gpt-oss-20b").split("/")[-1])}</span></div>
             <div class="model-row"><span class="model-key">Embed</span><span class="model-val">MiniLM-L6</span></div>
             <div class="model-row"><span class="model-key">Rank</span><span class="model-val">ms-marco</span></div>
             <div class="model-row"><span class="model-key">Infra</span><span class="model-val">Groq + Pinecone</span></div>
@@ -602,7 +609,7 @@ with col_chat:
             response = ""
             placeholder.markdown("_Searching documentation..._")
             try:
-                for token in rag_pipeline(user_input):
+                for token in app.rag_pipeline(user_input):
                     response += token
                     placeholder.markdown(response)
             except Exception as exc:
