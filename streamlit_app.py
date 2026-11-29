@@ -19,19 +19,34 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body, [class*="css"], .stApp {
-    font-family: 'DM Sans', sans-serif;
-    background: #faf8f5;
-    color: #1c1917;
+:root {
+    color-scheme: light;
+    --bg-canvas: #f4f6fb;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --border-soft: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+    --accent-border: #c7d2fe;
+    --emerald: #10b981;
 }
 
-.stApp { background: #faf8f5 !important; }
+*, *::before, *::after { box-sizing: border-box; }
 
-/* Hide default streamlit sidebar toggle & header */
+html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Hide default streamlit chrome */
 [data-testid="collapsedControl"] { display: none !important; }
 [data-testid="stSidebar"] { display: none !important; }
 header[data-testid="stHeader"] { display: none !important; }
@@ -39,441 +54,373 @@ header[data-testid="stHeader"] { display: none !important; }
 footer { display: none !important; }
 
 .main .block-container {
-    padding: 0 !important;
-    max-width: 100% !important;
-}
-
-/* ══════════════════════════════════════
-   FULL PAGE LAYOUT
-══════════════════════════════════════ */
-.app-shell {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    grid-template-rows: 56px 1fr;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
+    padding: 0.75rem 1.5rem 1rem !important;
+    max-width: 1440px !important;
 }
 
 /* ── TOPNAV ── */
 .topnav {
-    grid-column: 1 / -1;
-    background: #faf8f5;
-    border-bottom: 1px solid #e8e1d9;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 28px;
-    height: 56px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    padding: 0 20px;
+    height: 58px;
+    margin-bottom: 14px;
 }
 
 .nav-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
 }
 
 .nav-icon {
-    width: 30px;
-    height: 30px;
-    background: #1c1917;
-    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
     flex-shrink: 0;
 }
 
 .nav-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #1c1917;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
     letter-spacing: -0.02em;
 }
 
-.nav-subtitle {
-    font-size: 12px;
-    color: #a8a29e;
-    font-weight: 400;
-}
-
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+.nav-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    padding: 3px 11px;
 }
 
 .nav-status {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     font-size: 12px;
-    color: #a8a29e;
+    font-weight: 500;
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    padding: 4px 12px;
 }
 
 .nav-dot {
-    width: 6px;
-    height: 6px;
-    background: #a3be8c;
+    width: 7px;
+    height: 7px;
+    background: var(--emerald);
     border-radius: 50%;
-    animation: glow 2.5s ease-in-out infinite;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    animation: pulse-dot 2.2s ease-in-out infinite;
 }
 
-@keyframes glow {
-    0%, 100% { opacity: 0.8; }
-    50% { opacity: 1; box-shadow: 0 0 6px #a3be8c; }
+@keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.15); opacity: 1; }
 }
 
-.nav-pill {
-    font-size: 11px;
-    font-weight: 500;
-    color: #78716c;
-    background: #f0ece6;
-    border: 1px solid #e8e1d9;
-    border-radius: 99px;
-    padding: 3px 10px;
-    letter-spacing: 0.02em;
+/* ── RIGHT SIDEBAR CARDS ── */
+.panel-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
-
-/* ── CHAT AREA ── */
-.chat-area {
-    grid-column: 1;
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 56px);
-    overflow: hidden;
-    background: #faf8f5;
-}
-
-.chat-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 32px 48px;
-    scroll-behavior: smooth;
-}
-
-.chat-messages::-webkit-scrollbar { width: 4px; }
-.chat-messages::-webkit-scrollbar-track { background: transparent; }
-.chat-messages::-webkit-scrollbar-thumb { background: #e8e1d9; border-radius: 99px; }
-
-/* ── RIGHT PANEL ── */
-.right-panel {
-    grid-column: 2;
-    background: #f5f1eb;
-    border-left: 1px solid #e8e1d9;
-    height: calc(100vh - 56px);
-    overflow-y: auto;
-    padding: 24px 20px;
-}
-
-.right-panel::-webkit-scrollbar { width: 3px; }
-.right-panel::-webkit-scrollbar-thumb { background: #e8e1d9; border-radius: 99px; }
-
-.panel-section { margin-bottom: 28px; }
 
 .panel-label {
-    font-size: 10px;
-    font-weight: 600;
-    color: #a8a29e;
-    letter-spacing: 0.1em;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: block;
 }
 
 .pipeline-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     padding: 6px 0;
-    font-size: 12px;
-    color: #78716c;
-    border-bottom: 1px solid #ece7e0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-bottom: 1px solid #f1f5f9;
 }
 
-.pipeline-row:last-child { border-bottom: none; }
+.pipeline-row:last-child { border-bottom: none; padding-bottom: 0; }
 
 .p-dot {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: #a3be8c;
+    background: var(--emerald);
     flex-shrink: 0;
-}
-
-.model-card {
-    background: #faf8f5;
-    border: 1px solid #e8e1d9;
-    border-radius: 10px;
-    overflow: hidden;
 }
 
 .model-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
-    border-bottom: 1px solid #f0ece6;
-    font-size: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12.5px;
 }
 
-.model-row:last-child { border-bottom: none; }
-.model-key { color: #a8a29e; }
-.model-val { color: #44403c; font-family: 'DM Mono', monospace; font-size: 11px; }
+.model-row:last-child { border-bottom: none; padding-bottom: 0; }
+.model-key { color: var(--text-muted); font-weight: 500; }
+.model-val {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+}
 
 .feedback-box {
-    background: #faf8f5;
-    border: 1px solid #e8e1d9;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-soft);
     border-radius: 10px;
-    padding: 12px;
+    padding: 10px 12px;
     font-size: 12px;
-    color: #78716c;
-    font-family: 'DM Mono', monospace;
-    line-height: 1.6;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.5;
 }
 
-/* ══════════════════════════════════════
-   EMPTY STATE
-══════════════════════════════════════ */
+/* ── EMPTY HERO ── */
 .empty-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100%;
     text-align: center;
-    padding: 40px;
+    padding: 36px 20px 22px;
 }
 
 .empty-icon-box {
-    width: 56px;
-    height: 56px;
-    background: #f0ece6;
-    border: 1px solid #e8e1d9;
-    border-radius: 16px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 1px solid var(--accent-border);
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
-    margin-bottom: 20px;
+    font-size: 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.12);
 }
 
 .empty-h {
-    font-size: 20px;
-    font-weight: 600;
-    color: #1c1917;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
     letter-spacing: -0.03em;
     margin-bottom: 8px;
 }
 
 .empty-p {
-    font-size: 13px;
-    color: #a8a29e;
-    line-height: 1.65;
-    max-width: 380px;
-    margin-bottom: 32px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 10px;
 }
 
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    max-width: 560px;
+/* ── CHAT CONTAINER & MESSAGES ── */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 16px !important;
 }
 
-.chip {
-    background: #fff;
-    border: 1px solid #e8e1d9;
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 12.5px;
-    color: #57534e;
-    cursor: default;
-    transition: all 0.15s;
-    font-family: 'DM Sans', sans-serif;
-}
-
-.chip:hover {
-    border-color: #c5b9ab;
-    color: #1c1917;
-    background: #f5f1eb;
-}
-
-/* ══════════════════════════════════════
-   CHAT MESSAGES STYLING
-══════════════════════════════════════ */
 [data-testid="stChatMessage"] {
-    background: transparent !important;
-    border: none !important;
-    padding: 20px 0 !important;
-    border-bottom: 1px solid #f0ece6 !important;
-    margin-bottom: 0 !important;
-    max-width: 740px;
-    margin-left: auto;
-    margin-right: auto;
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 14px !important;
+    padding: 16px 20px !important;
+    margin: 0 auto 12px !important;
+    max-width: 820px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
-[data-testid="stChatMessage"]:last-child {
-    border-bottom: none !important;
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    background: var(--accent-soft) !important;
+    border-color: var(--accent-border) !important;
 }
 
 [data-testid="chatAvatarIcon-user"] {
-    background: #e8e1d9 !important;
-    color: #78716c !important;
-    border-radius: 8px !important;
-    border: 1px solid #ddd6cc !important;
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 13px !important;
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    border-radius: 9px !important;
+    width: 32px !important;
+    height: 32px !important;
 }
 
 [data-testid="chatAvatarIcon-assistant"] {
-    background: #1c1917 !important;
-    color: #faf8f5 !important;
-    border-radius: 8px !important;
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 13px !important;
+    background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%) !important;
+    color: #ffffff !important;
+    border-radius: 9px !important;
+    width: 32px !important;
+    height: 32px !important;
 }
 
 [data-testid="stChatMessage"] p {
-    font-family: 'DM Sans', sans-serif !important;
-    font-size: 14px !important;
-    line-height: 1.8 !important;
-    color: #292524 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14.5px !important;
+    line-height: 1.7 !important;
+    color: var(--text-primary) !important;
 }
 
 [data-testid="stChatMessage"] h1,
 [data-testid="stChatMessage"] h2,
 [data-testid="stChatMessage"] h3 {
-    font-family: 'DM Sans', sans-serif !important;
-    font-weight: 600 !important;
-    color: #1c1917 !important;
-    letter-spacing: -0.02em !important;
-    margin: 18px 0 6px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    margin: 14px 0 6px !important;
 }
-[data-testid="stChatMessage"] h1 { font-size: 17px !important; }
-[data-testid="stChatMessage"] h2 { font-size: 15px !important; }
-[data-testid="stChatMessage"] h3 { font-size: 14px !important; }
 
 [data-testid="stChatMessage"] code {
-    font-family: 'DM Mono', monospace !important;
-    background: #f0ece6 !important;
-    color: #9c6644 !important;
-    border: 1px solid #e8e1d9 !important;
-    border-radius: 4px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    background: #f1f5f9 !important;
+    color: #4338ca !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 5px !important;
     padding: 1px 6px !important;
-    font-size: 12px !important;
+    font-size: 12.5px !important;
 }
 
 [data-testid="stChatMessage"] pre {
-    background: #1c1917 !important;
+    background: #0f172a !important;
     border-radius: 10px !important;
-    padding: 18px !important;
-    margin: 12px 0 !important;
-    border: none !important;
+    padding: 16px !important;
+    margin: 10px 0 !important;
 }
 
 [data-testid="stChatMessage"] pre code {
     background: transparent !important;
     border: none !important;
-    color: #d6cfc7 !important;
+    color: #e2e8f0 !important;
     font-size: 12.5px !important;
     padding: 0 !important;
 }
 
 [data-testid="stChatMessage"] ul,
 [data-testid="stChatMessage"] ol {
-    padding-left: 18px !important;
-    color: #292524 !important;
-    font-size: 14px !important;
-    line-height: 1.9 !important;
+    padding-left: 20px !important;
+    color: var(--text-primary) !important;
+    font-size: 14.5px !important;
+    line-height: 1.75 !important;
 }
 
-[data-testid="stChatMessage"] strong {
-    color: #1c1917 !important;
-    font-weight: 600 !important;
-}
-
-[data-testid="stChatMessage"] blockquote {
-    border-left: 2px solid #ddd6cc !important;
-    padding-left: 14px !important;
-    color: #a8a29e !important;
-    margin: 10px 0 !important;
-    font-style: italic;
-}
-
-/* ══════════════════════════════════════
-   FEEDBACK BUTTONS
-══════════════════════════════════════ */
+/* ── BUTTONS (Suggestion chips, feedback pills, new conversation) ── */
 [data-testid="stButton"] button {
-    font-family: 'DM Sans', sans-serif !important;
-    font-size: 12px !important;
-    font-weight: 400 !important;
-    background: transparent !important;
-    border: 1px solid #e8e1d9 !important;
-    color: #a8a29e !important;
-    border-radius: 6px !important;
-    padding: 2px 10px !important;
-    transition: all 0.12s !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-soft) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    padding: 8px 14px !important;
+    transition: all 0.15s ease !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
 }
 
 [data-testid="stButton"] button:hover {
-    background: #f0ece6 !important;
-    border-color: #c5b9ab !important;
-    color: #57534e !important;
+    background: var(--accent-soft) !important;
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+}
+
+[data-testid="stChatMessage"] [data-testid="stButton"] button {
+    padding: 3px 10px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    background: var(--bg-subtle) !important;
 }
 
 .stCaption p {
-    font-family: 'DM Sans', sans-serif !important;
-    font-size: 11px !important;
-    color: #a8a29e !important;
+    font-size: 11.5px !important;
+    color: var(--text-muted) !important;
 }
 
-/* ══════════════════════════════════════
-   CHAT INPUT
-══════════════════════════════════════ */
+/* ── CHAT INPUT (force light surface + crisp dark text across all Streamlit inner layers) ── */
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] [data-testid="stChatInputTextArea"],
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+}
+
 [data-testid="stChatInput"] {
-    background: #fff !important;
-    border: 1px solid #e8e1d9 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 1px 8px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04) !important;
-    max-width: 740px !important;
-    margin: 0 auto !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    max-width: 820px !important;
+    margin: 6px auto 0 !important;
+    overflow: hidden !important;
 }
 
 [data-testid="stChatInput"]:focus-within {
-    border-color: #c5b9ab !important;
-    box-shadow: 0 1px 8px rgba(0,0,0,0.07), 0 4px 20px rgba(0,0,0,0.06) !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14), 0 6px 18px rgba(15, 23, 42, 0.08) !important;
 }
 
 [data-testid="stChatInput"] textarea {
-    font-family: 'DM Sans', sans-serif !important;
-    font-size: 14px !important;
-    color: #1c1917 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14.5px !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    caret-color: #4f46e5 !important;
     background: transparent !important;
-    line-height: 1.6 !important;
+    line-height: 1.5 !important;
 }
 
 [data-testid="stChatInput"] textarea::placeholder {
-    color: #c5b9ab !important;
-    font-size: 13.5px !important;
+    color: #94a3b8 !important;
+    -webkit-text-fill-color: #94a3b8 !important;
 }
 
-.stChatInputContainer {
-    background: #faf8f5 !important;
-    padding: 14px 48px 20px !important;
-    border-top: 1px solid #f0ece6 !important;
-    max-width: 100% !important;
+[data-testid="stChatInput"] [data-testid="stChatInputSubmitButton"] {
+    background-color: var(--accent) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
 }
 
-hr { border-color: #f0ece6 !important; }
-em { color: #a8a29e !important; font-style: italic; }
+[data-testid="stChatInput"] [data-testid="stChatInputSubmitButton"]:hover {
+    background-color: var(--accent-hover) !important;
+}
+
+[data-testid="stChatInput"] [data-testid="stChatInputSubmitButton"] svg {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -482,36 +429,42 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 if "feedback" not in st.session_state:
     st.session_state.feedback = {}
+if "pending_prompt" not in st.session_state:
+    st.session_state.pending_prompt = None
 
-# ══════════════════════════════════════════════════════════════════════════════
-# LAYOUT — two columns: chat | right panel
-# ══════════════════════════════════════════════════════════════════════════════
+SUGGESTED_QUERIES = [
+    "How do I install Crawl4AI?",
+    "What is AsyncWebCrawler?",
+    "How to extract structured data?",
+    "CSS selectors in extraction",
+    "What is CrawlResult?",
+    "Handle JavaScript pages",
+]
+
+# ── Top Navigation ────────────────────────────────────────────────────────────
 st.markdown("""
 <div class="topnav">
     <div class="nav-brand">
         <div class="nav-icon">🕸️</div>
-        <div>
-            <div class="nav-title">Crawl4AI</div>
-        </div>
+        <div class="nav-title">Crawl4AI</div>
         <span class="nav-pill">Documentation Assistant</span>
     </div>
-    <div class="nav-right">
-        <div class="nav-status">
-            <div class="nav-dot"></div>
-            <span>All systems online</span>
-        </div>
+    <div class="nav-status">
+        <div class="nav-dot"></div>
+        <span>All systems online</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
-col_chat, col_panel = st.columns([3, 1], gap="small")
+col_chat, col_panel = st.columns([3.2, 1], gap="medium")
 
-# ── RIGHT PANEL ───────────────────────────────────────────────────────────────
+# ── RIGHT SIDEBAR ─────────────────────────────────────────────────────────────
 with col_panel:
-    st.markdown(f"""
-    <div class="right-panel">
+    active_model_short = html.escape(getattr(app, "ACTIVE_MODEL", "openai/gpt-oss-20b").split("/")[-1])
+    feedback_summary = html.escape(get_feedback_summary())
 
-      <div class="panel-section">
+    st.markdown(f"""
+    <div class="panel-card">
         <span class="panel-label">Pipeline</span>
         <div class="pipeline-row"><span class="p-dot"></span>Semantic · Pinecone</div>
         <div class="pipeline-row"><span class="p-dot"></span>BM25 keyword</div>
@@ -520,102 +473,105 @@ with col_panel:
         <div class="pipeline-row"><span class="p-dot"></span>Short + long memory</div>
         <div class="pipeline-row"><span class="p-dot"></span>Query rewriting</div>
         <div class="pipeline-row"><span class="p-dot"></span>Hallucination guard</div>
-      </div>
+    </div>
 
-      <div class="panel-section">
+    <div class="panel-card">
         <span class="panel-label">Model</span>
-        <div class="model-card">
-            <div class="model-row"><span class="model-key">LLM</span><span class="model-val">{html.escape(getattr(app, "ACTIVE_MODEL", "openai/gpt-oss-20b").split("/")[-1])}</span></div>
-            <div class="model-row"><span class="model-key">Embed</span><span class="model-val">MiniLM-L6</span></div>
-            <div class="model-row"><span class="model-key">Rank</span><span class="model-val">ms-marco</span></div>
-            <div class="model-row"><span class="model-key">Infra</span><span class="model-val">Groq + Pinecone</span></div>
-        </div>
-      </div>
+        <div class="model-row"><span class="model-key">LLM</span><span class="model-val">{active_model_short}</span></div>
+        <div class="model-row"><span class="model-key">Embed</span><span class="model-val">MiniLM-L6</span></div>
+        <div class="model-row"><span class="model-key">Rank</span><span class="model-val">ms-marco</span></div>
+        <div class="model-row"><span class="model-key">Infra</span><span class="model-val">Groq + Pinecone</span></div>
+    </div>
 
+    <div class="panel-card">
+        <span class="panel-label">Feedback</span>
+        <div class="feedback-box">{feedback_summary}</div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown('<span class="panel-label" style="padding-left:0;">Feedback</span>', unsafe_allow_html=True)
-    st.markdown(f'<div class="feedback-box">{get_feedback_summary()}</div>', unsafe_allow_html=True)
-
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
     if st.button("↺  New conversation", use_container_width=True):
         st.session_state.messages = []
         st.session_state.feedback = {}
+        st.session_state.pending_prompt = None
         st.rerun()
 
 # ── CHAT AREA ─────────────────────────────────────────────────────────────────
 with col_chat:
+    chat_box = st.container(height=540, border=False)
 
-    # Empty state
-    if not st.session_state.messages:
-        st.markdown("""
-        <div class="empty-wrap">
-            <div class="empty-icon-box">🕸️</div>
-            <div class="empty-h">How can I help?</div>
-            <div class="empty-p">
-                Ask anything about Crawl4AI — installation, async crawling,
-                data extraction, JavaScript handling, or the full API reference.
+    with chat_box:
+        if not st.session_state.messages:
+            st.markdown("""
+            <div class="empty-wrap">
+                <div class="empty-icon-box">🕸️</div>
+                <div class="empty-h">How can I help?</div>
+                <div class="empty-p">
+                    Ask anything about Crawl4AI — installation, async crawling,
+                    data extraction, JavaScript handling, or the full API reference.
+                </div>
             </div>
-            <div class="chips">
-                <div class="chip">How do I install Crawl4AI?</div>
-                <div class="chip">What is AsyncWebCrawler?</div>
-                <div class="chip">How to extract structured data?</div>
-                <div class="chip">CSS selectors in extraction</div>
-                <div class="chip">What is CrawlResult?</div>
-                <div class="chip">Handle JavaScript pages</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+            """, unsafe_allow_html=True)
 
-    # Chat messages
-    for i, msg in enumerate(st.session_state.messages):
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-
-            if msg["role"] == "assistant":
-                feedback_key = f"feedback_{i}"
-                if feedback_key not in st.session_state.feedback:
-                    c1, c2, _ = st.columns([1, 1, 10])
-                    with c1:
-                        if st.button("👍", key=f"up_{i}"):
-                            st.session_state.feedback[feedback_key] = True
-                            user_query = ""
-                            if i > 0 and st.session_state.messages[i-1]["role"] == "user":
-                                user_query = st.session_state.messages[i-1]["content"]
-                            record_feedback(user_query, msg["content"], was_helpful=True)
+            _, chips_col, _ = st.columns([0.5, 4, 0.5])
+            with chips_col:
+                c_left, c_right = st.columns(2, gap="small")
+                for idx, suggestion in enumerate(SUGGESTED_QUERIES):
+                    target_col = c_left if idx % 2 == 0 else c_right
+                    with target_col:
+                        if st.button(suggestion, key=f"chip_{idx}", use_container_width=True):
+                            st.session_state.messages.append({"role": "user", "content": suggestion})
+                            st.session_state.pending_prompt = suggestion
                             st.rerun()
-                    with c2:
-                        if st.button("👎", key=f"down_{i}"):
-                            st.session_state.feedback[feedback_key] = False
-                            user_query = ""
-                            if i > 0 and st.session_state.messages[i-1]["role"] == "user":
-                                user_query = st.session_state.messages[i-1]["content"]
-                            record_feedback(user_query, msg["content"], was_helpful=False)
-                            st.rerun()
-                else:
-                    val = st.session_state.feedback[feedback_key]
-                    st.caption("✅ Helpful" if val else "❌ Not helpful")
 
-    # Input
+        for i, msg in enumerate(st.session_state.messages):
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+
+                if msg["role"] == "assistant":
+                    feedback_key = f"feedback_{i}"
+                    if feedback_key not in st.session_state.feedback:
+                        c1, c2, _ = st.columns([1, 1, 10])
+                        with c1:
+                            if st.button("👍", key=f"up_{i}"):
+                                st.session_state.feedback[feedback_key] = True
+                                user_query = ""
+                                if i > 0 and st.session_state.messages[i - 1]["role"] == "user":
+                                    user_query = st.session_state.messages[i - 1]["content"]
+                                record_feedback(user_query, msg["content"], was_helpful=True)
+                                st.rerun()
+                        with c2:
+                            if st.button("👎", key=f"down_{i}"):
+                                st.session_state.feedback[feedback_key] = False
+                                user_query = ""
+                                if i > 0 and st.session_state.messages[i - 1]["role"] == "user":
+                                    user_query = st.session_state.messages[i - 1]["content"]
+                                record_feedback(user_query, msg["content"], was_helpful=False)
+                                st.rerun()
+                    else:
+                        val = st.session_state.feedback[feedback_key]
+                        st.caption("✅ Helpful" if val else "❌ Not helpful")
+
+        if st.session_state.pending_prompt:
+            prompt_to_answer = st.session_state.pending_prompt
+            st.session_state.pending_prompt = None
+            with st.chat_message("assistant"):
+                placeholder = st.empty()
+                response = ""
+                placeholder.markdown("_Searching documentation..._")
+                try:
+                    for token in app.rag_pipeline(prompt_to_answer):
+                        response += token
+                        placeholder.markdown(response)
+                except Exception as exc:
+                    placeholder.empty()
+                    st.error(f"Failed to generate a response: {exc}")
+                    response = ""
+            if response:
+                st.session_state.messages.append({"role": "assistant", "content": response})
+                st.rerun()
+
     user_input = st.chat_input("Ask anything about Crawl4AI...")
-
     if user_input:
         st.session_state.messages.append({"role": "user", "content": user_input})
-        with st.chat_message("user"):
-            st.markdown(user_input)
-        with st.chat_message("assistant"):
-            placeholder = st.empty()
-            response = ""
-            placeholder.markdown("_Searching documentation..._")
-            try:
-                for token in app.rag_pipeline(user_input):
-                    response += token
-                    placeholder.markdown(response)
-            except Exception as exc:
-                placeholder.empty()
-                st.error(f"Failed to generate a response: {exc}")
-                response = ""
-        if response:
-            st.session_state.messages.append({"role": "assistant", "content": response})
-            st.rerun()
+        st.session_state.pending_prompt = user_input
+        st.rerun()
