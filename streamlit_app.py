@@ -260,10 +260,10 @@ section.main > div.block-container {
     border-radius: 16px !important;
 }
 
-/* Fit scrollable chat area to viewport so chat input stays visible at 100% zoom */
-[data-testid="stMainBlockContainer"] [data-testid="stColumn"]:first-of-type [style*="height: 430px"] {
-    height: calc(100vh - 170px) !important;
-    min-height: 340px !important;
+/* Fit scrollable chat area to viewport so chat input aligns cleanly with sidebar bottom */
+[data-testid="stMainBlockContainer"] [data-testid="stColumn"]:first-of-type [style*="490px"] {
+    height: calc(100vh - 148px) !important;
+    min-height: 360px !important;
 }
 
 [data-testid="stChatMessage"] {
@@ -271,13 +271,15 @@ section.main > div.block-container {
     border: 1px solid var(--border-soft) !important;
     border-radius: 15px !important;
     padding: 16px 20px !important;
-    margin: 0 auto 12px !important;
-    max-width: 820px;
+    margin: 0 0 12px 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
     box-shadow: 0 2px 10px rgba(84, 55, 49, 0.05);
 }
 
 /* User chat bubble (#926247 -> #543731) */
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]),
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
     background: linear-gradient(135deg, #926247 0%, #543731 100%) !important;
     border-color: #543731 !important;
     box-shadow: 0 6px 16px rgba(84, 55, 49, 0.2) !important;
@@ -285,17 +287,22 @@ section.main > div.block-container {
 
 [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) p,
 [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) li,
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) strong {
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) strong,
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p,
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) li,
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) strong {
     color: #fffdfb !important;
 }
 
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) code {
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) code,
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) code {
     background: rgba(255, 255, 255, 0.16) !important;
     color: #fffdfb !important;
     border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-[data-testid="chatAvatarIcon-user"] {
+[data-testid="chatAvatarIcon-user"],
+[data-testid="stChatMessageAvatarUser"] {
     background: rgba(255, 255, 255, 0.18) !important;
     color: #fffdfb !important;
     border: 1px solid rgba(255, 255, 255, 0.28) !important;
@@ -304,7 +311,8 @@ section.main > div.block-container {
     height: 32px !important;
 }
 
-[data-testid="chatAvatarIcon-assistant"] {
+[data-testid="chatAvatarIcon-assistant"],
+[data-testid="stChatMessageAvatarAssistant"] {
     background: linear-gradient(135deg, #573C34 0%, #926247 100%) !important;
     color: #fffdfb !important;
     border-radius: 10px !important;
@@ -428,8 +436,9 @@ section.main > div.block-container {
     border: 1.5px solid #d7c3b3 !important;
     border-radius: 15px !important;
     box-shadow: 0 5px 18px rgba(84, 55, 49, 0.08) !important;
-    max-width: 820px !important;
-    margin: 6px auto 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 8px 0 0 0 !important;
     overflow: hidden !important;
 }
 
@@ -543,7 +552,7 @@ with col_panel:
 
 # ── CHAT AREA ─────────────────────────────────────────────────────────────────
 with col_chat:
-    chat_box = st.container(height=430, border=False)
+    chat_box = st.container(height=490, border=False)
 
     with chat_box:
         if not st.session_state.messages:
