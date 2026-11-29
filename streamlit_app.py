@@ -61,42 +61,41 @@ section.main > div.block-container {
     max-width: 1440px !important;
 }
 
-/* ── TOPNAV (#573C34 Espresso Header) ── */
+/* ── TOPNAV (#573C34 Sleek Espresso Header) ── */
 .topnav {
-    background: linear-gradient(135deg, #573C34 0%, #543731 100%);
-    border: 1px solid #462d26;
-    border-radius: 14px;
-    box-shadow: 0 6px 20px rgba(84, 55, 49, 0.18);
+    background: #573C34;
+    border: 1px solid #483029;
+    border-radius: 11px;
+    box-shadow: 0 2px 10px rgba(84, 55, 49, 0.12);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
-    height: 52px;
+    padding: 0 18px;
+    height: 48px;
     margin-bottom: 12px;
 }
 
 .nav-brand {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
 }
 
 .nav-icon {
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(135deg, #926247 0%, #b07c5e 100%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 9px;
+    width: 30px;
+    height: 30px;
+    background: #926247;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    font-size: 15px;
     flex-shrink: 0;
 }
 
 .nav-title {
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 700;
     color: #fffdfb;
     letter-spacing: -0.02em;
@@ -269,20 +268,26 @@ section.main > div.block-container {
 [data-testid="stChatMessage"] {
     background: var(--bg-surface) !important;
     border: 1px solid var(--border-soft) !important;
-    border-radius: 15px !important;
-    padding: 16px 20px !important;
+    border-radius: 6px 16px 16px 16px !important;
+    padding: 15px 18px !important;
     margin: 0 0 12px 0 !important;
     width: 100% !important;
     max-width: 100% !important;
     box-shadow: 0 2px 10px rgba(84, 55, 49, 0.05);
 }
 
-/* User chat bubble (#926247 -> #543731) */
+/* Compact right-aligned user chat bubble (#926247) so it looks like a chat bubble, not a header bar */
 [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]),
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
-    background: linear-gradient(135deg, #926247 0%, #543731 100%) !important;
-    border-color: #543731 !important;
-    box-shadow: 0 6px 16px rgba(84, 55, 49, 0.2) !important;
+    background: #926247 !important;
+    border: 1px solid #7f533b !important;
+    border-radius: 18px 18px 4px 18px !important;
+    width: fit-content !important;
+    min-width: 140px;
+    max-width: 74% !important;
+    margin: 2px 0 14px auto !important;
+    padding: 10px 16px !important;
+    box-shadow: 0 4px 12px rgba(146, 98, 71, 0.18) !important;
 }
 
 [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) p,
