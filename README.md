@@ -44,7 +44,7 @@ Confidence Gate (failure detection)
     ↓
 Intent Detection → Prompt Building
     ↓
-LLM (LLaMA 3.1 via Groq) → Streaming Answer
+LLM (GPT-OSS 20B via Groq) → Streaming Answer
     ↓
 Memory Update (Short + Long-term)
 ```
@@ -144,7 +144,7 @@ Open your browser at `http://localhost:8501` 🎉
  
 | Component | Technology |
 |-----------|-----------|
-| LLM | LLaMA 3.1 8B via [Groq](https://groq.com) |
+| LLM | `openai/gpt-oss-20b` via [Groq](https://groq.com) |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
 | Vector DB | [Pinecone](https://pinecone.io) |
 | Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` |

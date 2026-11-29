@@ -1,4 +1,5 @@
 import os
+import groq
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from retriever import get_relevant_docs
@@ -19,11 +20,29 @@ from ranker import get_top_score
 
 load_dotenv()
 
-llm = ChatGroq(
-    model="llama-3.1-8b-instant",
-    api_key=os.getenv("GROQ_API_KEY"),
-    streaming=True
-)
+DEFAULT_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+FALLBACK_MODELS = list(dict.fromkeys([
+    DEFAULT_MODEL,
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+]))
+
+
+def create_llm(model_name):
+    """Create a ChatGroq client configured for the given model."""
+    kwargs = {
+        "model": model_name,
+        "api_key": os.getenv("GROQ_API_KEY"),
+        "streaming": True,
+    }
+    if model_name.startswith(("openai/gpt-oss", "qwen/")):
+        kwargs["reasoning_format"] = "hidden"
+        kwargs["reasoning_effort"] = "low"
+    return ChatGroq(**kwargs)
+
+
+ACTIVE_MODEL = DEFAULT_MODEL
+llm = create_llm(ACTIVE_MODEL)
 
 GREETINGS = {"hi", "hello", "hey", "hii", "helo", "hiya", "yo"}
 
@@ -65,6 +84,55 @@ Question: {query}
 Answer:"""
 
 
+def _rewrite_with_fallback(query):
+    """Rewrite query, falling back across candidate Groq models on NotFoundError."""
+    global llm, ACTIVE_MODEL
+    candidates = [ACTIVE_MODEL] + [m for m in FALLBACK_MODELS if m != ACTIVE_MODEL]
+    for model_name in candidates:
+        candidate_llm = llm if model_name == ACTIVE_MODEL else create_llm(model_name)
+        try:
+            rewritten = rewrite_query(query, candidate_llm)
+            if model_name != ACTIVE_MODEL:
+                llm = candidate_llm
+                ACTIVE_MODEL = model_name
+                print(f"[Model Fallback] Switched to {ACTIVE_MODEL}")
+            return rewritten
+        except groq.NotFoundError as e:
+            print(f"[Model Fallback] {model_name} unavailable: {e}")
+            continue
+        except Exception as e:
+            print(f"[Query Rewrite] Failed ({e}), using original query")
+            return query
+    return query
+
+
+def _stream_with_fallback(prompt):
+    """Stream completion tokens, falling back across candidate Groq models on NotFoundError."""
+    global llm, ACTIVE_MODEL
+    candidates = [ACTIVE_MODEL] + [m for m in FALLBACK_MODELS if m != ACTIVE_MODEL]
+    last_error = None
+
+    for model_name in candidates:
+        candidate_llm = llm if model_name == ACTIVE_MODEL else create_llm(model_name)
+        try:
+            for chunk in candidate_llm.stream(prompt):
+                token = chunk.content or ""
+                if token:
+                    yield token
+            if model_name != ACTIVE_MODEL:
+                llm = candidate_llm
+                ACTIVE_MODEL = model_name
+                print(f"[Model Fallback] Switched to {ACTIVE_MODEL}")
+            return
+        except groq.NotFoundError as e:
+            print(f"[Model Fallback] {model_name} unavailable: {e}")
+            last_error = e
+            continue
+
+    if last_error is not None:
+        raise last_error
+
+
 def rag_pipeline(query):
     """
     Main RAG pipeline with:
@@ -83,7 +151,7 @@ def rag_pipeline(query):
         return
 
     # Step 1: Rewrite query for better retrieval
-    rewritten = rewrite_query(query, llm)
+    rewritten = _rewrite_with_fallback(query)
     print(f"\n[Query Rewrite] {query!r} → {rewritten!r}")
 
     # Step 2: Short-term memory
@@ -120,8 +188,7 @@ def rag_pipeline(query):
     print(f"\n--- CONTEXT PREVIEW ---\n{context[:800]}\n-----------------------\n")
 
     full_answer = ""
-    for chunk in llm.stream(prompt):
-        token = chunk.content or ""
+    for token in _stream_with_fallback(prompt):
         full_answer += token
         yield token
 

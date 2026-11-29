@@ -1,5 +1,6 @@
+import html
 import streamlit as st
-from app import rag_pipeline
+from app import ACTIVE_MODEL, rag_pipeline
 from memory import record_feedback, get_feedback_summary
 
 st.set_page_config(
@@ -500,7 +501,7 @@ col_chat, col_panel = st.columns([3, 1], gap="small")
 
 # ── RIGHT PANEL ───────────────────────────────────────────────────────────────
 with col_panel:
-    st.markdown("""
+    st.markdown(f"""
     <div class="right-panel">
 
       <div class="panel-section">
@@ -517,7 +518,7 @@ with col_panel:
       <div class="panel-section">
         <span class="panel-label">Model</span>
         <div class="model-card">
-            <div class="model-row"><span class="model-key">LLM</span><span class="model-val">llama-3.1-8b</span></div>
+            <div class="model-row"><span class="model-key">LLM</span><span class="model-val">{html.escape(ACTIVE_MODEL.split("/")[-1])}</span></div>
             <div class="model-row"><span class="model-key">Embed</span><span class="model-val">MiniLM-L6</span></div>
             <div class="model-row"><span class="model-key">Rank</span><span class="model-val">ms-marco</span></div>
             <div class="model-row"><span class="model-key">Infra</span><span class="model-val">Groq + Pinecone</span></div>
@@ -600,8 +601,14 @@ with col_chat:
             placeholder = st.empty()
             response = ""
             placeholder.markdown("_Searching documentation..._")
-            for token in rag_pipeline(user_input):
-                response += token
-                placeholder.markdown(response)
-        st.session_state.messages.append({"role": "assistant", "content": response})
-        st.rerun()
+            try:
+                for token in rag_pipeline(user_input):
+                    response += token
+                    placeholder.markdown(response)
+            except Exception as exc:
+                placeholder.empty()
+                st.error(f"Failed to generate a response: {exc}")
+                response = ""
+        if response:
+            st.session_state.messages.append({"role": "assistant", "content": response})
+            st.rerun()

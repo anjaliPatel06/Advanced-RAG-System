@@ -19,12 +19,15 @@ User query: {query}
 Rewritten query (one line only):"""
 
     result = llm.invoke(prompt).content.strip()
+    # Strip any <think>...</think> reasoning block if a model outputs raw reasoning
+    result = re.sub(r'<think>.*?</think>', '', result, flags=re.DOTALL).strip()
     # IMPROVED: Strip any preamble the LLM adds like "Rewritten query: ..."
     result = re.sub(r'^(Rewritten query\s*[:\-]\s*)', '', result, flags=re.IGNORECASE)
-    return result.split("\n")[0].strip()
+    cleaned = result.split("\n")[0].strip()
+    return cleaned or query
 
 
-def optimize_context(docs, memory, max_tokens=3000):
+def optimize_context(docs, memory, max_tokens=2000):
     """
     IMPROVED context optimization:
     - Deduplicates by content hash
