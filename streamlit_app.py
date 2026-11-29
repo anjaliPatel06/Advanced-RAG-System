@@ -54,8 +54,10 @@ header[data-testid="stHeader"] { display: none !important; }
 #MainMenu { display: none !important; }
 footer { display: none !important; }
 
-.main .block-container {
-    padding: 0.8rem 1.5rem 1rem !important;
+.main .block-container,
+[data-testid="stMainBlockContainer"],
+section.main > div.block-container {
+    padding: 0.65rem 1.4rem 0.6rem !important;
     max-width: 1440px !important;
 }
 
@@ -63,38 +65,38 @@ footer { display: none !important; }
 .topnav {
     background: linear-gradient(135deg, #573C34 0%, #543731 100%);
     border: 1px solid #462d26;
-    border-radius: 16px;
+    border-radius: 14px;
     box-shadow: 0 6px 20px rgba(84, 55, 49, 0.18);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 22px;
-    height: 62px;
-    margin-bottom: 16px;
+    padding: 0 20px;
+    height: 52px;
+    margin-bottom: 12px;
 }
 
 .nav-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
 }
 
 .nav-icon {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     background: linear-gradient(135deg, #926247 0%, #b07c5e 100%);
     border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 10px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
+    font-size: 16px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     flex-shrink: 0;
 }
 
 .nav-title {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     color: #fffdfb;
     letter-spacing: -0.02em;
@@ -142,28 +144,28 @@ footer { display: none !important; }
 .panel-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-soft);
-    border-radius: 15px;
-    padding: 15px 17px;
-    margin-bottom: 12px;
+    border-radius: 13px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
     box-shadow: 0 2px 8px rgba(84, 55, 49, 0.05);
 }
 
 .panel-label {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     color: var(--chat-light);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
     display: block;
 }
 
 .pipeline-row {
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 6px 0;
-    font-size: 12.5px;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 12px;
     font-weight: 500;
     color: var(--text-secondary);
     border-bottom: 1px solid #f3eae2;
@@ -184,9 +186,9 @@ footer { display: none !important; }
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 7px 0;
+    padding: 4.5px 0;
     border-bottom: 1px solid #f3eae2;
-    font-size: 12.5px;
+    font-size: 12px;
 }
 
 .model-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -195,8 +197,8 @@ footer { display: none !important; }
     color: var(--chat-dark);
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
-    border-radius: 7px;
-    padding: 2px 9px;
+    border-radius: 6px;
+    padding: 1.5px 8px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 600;
@@ -205,12 +207,12 @@ footer { display: none !important; }
 .feedback-box {
     background: var(--bg-subtle);
     border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12px;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 11.5px;
     color: var(--text-secondary);
     font-family: 'JetBrains Mono', monospace;
-    line-height: 1.5;
+    line-height: 1.4;
 }
 
 /* ── EMPTY HERO ── */
@@ -220,42 +222,48 @@ footer { display: none !important; }
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 34px 20px 20px;
+    padding: 16px 20px 10px;
 }
 
 .empty-icon-box {
-    width: 62px;
-    height: 62px;
+    width: 52px;
+    height: 52px;
     background: linear-gradient(135deg, #926247 0%, #573C34 100%);
     border: 1px solid #543731;
-    border-radius: 18px;
+    border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    margin-bottom: 16px;
+    font-size: 24px;
+    margin-bottom: 12px;
     box-shadow: 0 8px 20px rgba(84, 55, 49, 0.22);
 }
 
 .empty-h {
-    font-size: 25px;
+    font-size: 22px;
     font-weight: 700;
     color: var(--chat-dark);
     letter-spacing: -0.03em;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .empty-p {
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--text-secondary);
-    line-height: 1.65;
-    max-width: 490px;
-    margin-bottom: 10px;
+    line-height: 1.55;
+    max-width: 480px;
+    margin-bottom: 6px;
 }
 
 /* ── CHAT CONTAINER & MESSAGES ── */
 [data-testid="stVerticalBlockBorderWrapper"] {
     border-radius: 16px !important;
+}
+
+/* Fit scrollable chat area to viewport so chat input stays visible at 100% zoom */
+[data-testid="stMainBlockContainer"] [data-testid="stColumn"]:first-of-type [style*="height: 430px"] {
+    height: calc(100vh - 170px) !important;
+    min-height: 340px !important;
 }
 
 [data-testid="stChatMessage"] {
@@ -376,14 +384,16 @@ footer { display: none !important; }
     box-shadow: 0 4px 10px rgba(146, 98, 71, 0.14) !important;
 }
 
-[data-testid="stColumn"]:last-child [data-testid="stButton"] button {
+[data-testid="stButton"] button[kind="primary"],
+[data-testid="stButton"] button[data-testid="stBaseButton-primary"] {
     background: linear-gradient(135deg, #573C34 0%, #543731 100%) !important;
     border-color: #543731 !important;
     color: #fffdfb !important;
     font-weight: 600 !important;
 }
 
-[data-testid="stColumn"]:last-child [data-testid="stButton"] button:hover {
+[data-testid="stButton"] button[kind="primary"]:hover,
+[data-testid="stButton"] button[data-testid="stBaseButton-primary"]:hover {
     background: linear-gradient(135deg, #926247 0%, #573C34 100%) !important;
     border-color: #926247 !important;
     color: #fffdfb !important;
@@ -525,7 +535,7 @@ with col_panel:
     </div>
     """, unsafe_allow_html=True)
 
-    if st.button("↺  New conversation", use_container_width=True):
+    if st.button("↺  New conversation", type="primary", use_container_width=True):
         st.session_state.messages = []
         st.session_state.feedback = {}
         st.session_state.pending_prompt = None
@@ -533,7 +543,7 @@ with col_panel:
 
 # ── CHAT AREA ─────────────────────────────────────────────────────────────────
 with col_chat:
-    chat_box = st.container(height=540, border=False)
+    chat_box = st.container(height=430, border=False)
 
     with chat_box:
         if not st.session_state.messages:
